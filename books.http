@@ -1,0 +1,5 @@
+### Hello book test
+GET http://localhost:8080/books/helloBook
+
+### Get method to get list of books
+GET http://localhost:8080/books/
