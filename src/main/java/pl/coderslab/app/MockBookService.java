@@ -26,9 +26,8 @@ public class MockBookService implements BookService {
     }
 
     public void add(Book book) {
-        Book newBook = new Book(nextId++, book.getIsbn(), book.getTitle(),
-                book.getAuthor(), book.getPublisher(), book.getType());
-        list.add(newBook);
+        book.setId(nextId++);
+        list.add(book);
     }
 
 }
