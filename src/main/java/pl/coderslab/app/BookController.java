@@ -1,8 +1,6 @@
 package pl.coderslab.app;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -25,6 +23,11 @@ public class BookController {
     @GetMapping("")
     public List<Book> getBooks() {
         return bookService.getBooks();
+    }
+
+    @PostMapping("")
+    public void createBook(@RequestBody Book book) {
+        bookService.add(book);
     }
 }
 
