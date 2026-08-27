@@ -40,15 +40,9 @@ public class MockBookService implements BookService {
     }
 
     public void update(Book book) {
+        Optional<Book> currentBook = get(book.getId());
+        currentBook.ifPresent(b -> list.set(list.indexOf(b), book));
 
-        Book existingBook = get(book.getId()).orElseThrow(() ->
-                new NoSuchElementException("Id: " + book.getId() + " not found."));
-
-        existingBook.setType(book.getType());
-        existingBook.setPublisher(book.getPublisher());
-        existingBook.setIsbn(book.getIsbn());
-        existingBook.setAuthor(book.getAuthor());
-        existingBook.setTitle(book.getTitle());
     }
 
 }

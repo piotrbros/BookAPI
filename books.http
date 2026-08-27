@@ -2,10 +2,10 @@
 GET http://localhost:8080/books/helloBook
 
 ### Get method to get list of books
-GET http://localhost:8080/books
+GET http://localhost:8080/books/
 
 ### Send POST request with json body
-POST http://localhost:8080/books
+POST http://localhost:8080/books/
 Content-Type: application/json
 
 {"isbn":"34321","title":"Thinking in Java", "publisher":"Helion","type":"programming", "author":"Bruce Eckel"}
@@ -14,7 +14,7 @@ Content-Type: application/json
 GET http://localhost:8080/books/4
 
 ### Put request for updating a book
-PUT http://localhost:8080/books
+PUT http://localhost:8080/books/
 Content-Type: application/json
 
-{"id":1,"isbn":"32222","title":"Thinking in C#",  "publisher":"IT Books","type":"programming", "author":"Bruce Eckel"}
+{"id":4,"isbn":"32222","title":"Thinking in C#",  "publisher":"IT Books","type":"ergerg", "author":"Bruce Eckel"}

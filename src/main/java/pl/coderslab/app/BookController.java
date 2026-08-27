@@ -21,7 +21,7 @@ public class BookController {
                 "Bruce Eckel", "Helion", "programming");
     }
 
-    @GetMapping("")
+    @GetMapping("/")
     public List<Book> getBooks() {
         return bookService.getBooks();
     }
@@ -31,12 +31,12 @@ public class BookController {
         return bookService.get(id).orElseThrow(() -> new NoSuchElementException("Id: " + id + " not found."));
     }
 
-    @PostMapping("")
+    @PostMapping("/")
     public void createBook(@RequestBody Book book) {
         bookService.add(book);
     }
 
-    @PutMapping("")
+    @PutMapping("/")
     public void updateBook(@RequestBody Book book) {
         bookService.update(book);
     }
