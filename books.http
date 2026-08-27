@@ -18,3 +18,6 @@ PUT http://localhost:8080/books/
 Content-Type: application/json
 
 {"id":4,"isbn":"32222","title":"Thinking in C#",  "publisher":"IT Books","type":"ergerg", "author":"Bruce Eckel"}
+
+### Delete ID
+DELETE http://localhost:8080/books/4

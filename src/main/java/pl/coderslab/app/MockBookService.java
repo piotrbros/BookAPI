@@ -24,25 +24,33 @@ public class MockBookService implements BookService {
                 "programming"));
     }
 
+    @Override
     public List<Book> getBooks() {
         return list;
     }
 
+    @Override
     public void add(Book book) {
         book.setId(nextId++);
         list.add(book);
     }
 
+    @Override
     public Optional<Book> get(Long id) {
         return list.stream()
                 .filter(b -> b.getId() == id)
                 .findFirst();
     }
 
+    @Override
     public void update(Book book) {
         Optional<Book> currentBook = get(book.getId());
         currentBook.ifPresent(b -> list.set(list.indexOf(b), book));
 
     }
 
+    @Override
+    public void delete(Long id) {
+        get(id).ifPresent(b -> list.remove(b));
+    }
 }

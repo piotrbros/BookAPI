@@ -40,5 +40,10 @@ public class BookController {
     public void updateBook(@RequestBody Book book) {
         bookService.update(book);
     }
+
+    @DeleteMapping("/{id}")
+    public void removeBook(@PathVariable("id") long id) {
+        bookService.delete(id);
+    }
 }
 
