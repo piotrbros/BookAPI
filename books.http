@@ -9,3 +9,12 @@ POST http://localhost:8080/books
 Content-Type: application/json
 
 {"isbn":"34321","title":"Thinking in Java", "publisher":"Helion","type":"programming", "author":"Bruce Eckel"}
+
+### Get ID
+GET http://localhost:8080/books/4
+
+### Put request for updating a book
+PUT http://localhost:8080/books
+Content-Type: application/json
+
+{"id":1,"isbn":"32222","title":"Thinking in C#",  "publisher":"IT Books","type":"programming", "author":"Bruce Eckel"}

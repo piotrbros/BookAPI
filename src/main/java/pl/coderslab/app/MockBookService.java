@@ -3,8 +3,11 @@ package pl.coderslab.app;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 
+import javax.swing.text.html.Option;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 
 @Service
 public class MockBookService implements BookService {
@@ -28,6 +31,24 @@ public class MockBookService implements BookService {
     public void add(Book book) {
         book.setId(nextId++);
         list.add(book);
+    }
+
+    public Optional<Book> get(Long id) {
+        return list.stream()
+                .filter(b -> b.getId() == id)
+                .findFirst();
+    }
+
+    public void update(Book book) {
+
+        Book existingBook = get(book.getId()).orElseThrow(() ->
+                new NoSuchElementException("Id: " + book.getId() + " not found."));
+
+        existingBook.setType(book.getType());
+        existingBook.setPublisher(book.getPublisher());
+        existingBook.setIsbn(book.getIsbn());
+        existingBook.setAuthor(book.getAuthor());
+        existingBook.setTitle(book.getTitle());
     }
 
 }
